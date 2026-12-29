@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>copwithai — Independent Android &amp; AI Builder</title>
+  <meta name="description" content="Independent Android &amp; AI builder shipping lightweight, zero-bloat native utilities and apps. Explore selected work, case studies, and direct APK downloads.">
+  <meta name="theme-color" content="#FAFAF7">
+  <meta property="og:title" content="copwithai — Independent Android &amp; AI Builder">
+  <meta property="og:description" content="Lightweight, privacy-first native Android apps and AI-assisted utilities built with zero bloat.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#work">Skip to selected work</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="#top" aria-label="copwithai home">
+        <span class="wordmark-dot" aria-hidden="true"></span>
+        <span>copwithai</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <button
+        class="menu-toggle"
+        id="menu-toggle"
+        type="button"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="menu-bar"></span>
+        <span class="menu-bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <p class="eyebrow">Independent Android &amp; AI Builder</p>
+        <h1 class="hero-title" id="hero-title">
+          Small, sharp Android apps built with <em>zero bloat.</em>
+        </h1>
+        <p class="hero-lead">
+          I design and ship lightweight, privacy-first utilities and mobile tools—turning practical everyday ideas into signed native APKs through rapid AI-assisted prototyping.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#work">View selected work</a>
+          <a class="btn btn-secondary" href="#contact">Work together</a>
+        </div>
+
+        <dl class="stats-strip" aria-label="Portfolio summary">
+          <div class="stat-item">
+            <dt class="stat-label">Apps Built</dt>
+            <dd class="stat-value" id="stat-apps">4</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Direct APKs</dt>
+            <dd class="stat-value" id="stat-apks">3</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Footprint</dt>
+            <dd class="stat-value">Kilobytes</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Approach</dt>
+            <dd class="stat-value">Zero bloat</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section work-section" id="work" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">01 / Selected Work</p>
+            <h2 class="section-title" id="work-title">Shipped apps &amp; builds</h2>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter apps by category">
+            <button class="filter-pill is-active" type="button" role="tab" aria-selected="true" data-filter="All">All</button>
+          </div>
+        </div>
+
+        <div class="work-grid" id="work-grid" aria-live="polite">
+          <!-- Populated by app.js from ./apps.json with inline fallback -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-lead-col">
+            <p class="section-index">02 / About</p>
+            <h2 class="section-title" id="about-title">How I build</h2>
+            <p class="about-intro">
+              Most mobile software is heavier than it needs to be. My work focuses on focused, single-purpose Android utilities that open instantly, respect device battery and privacy, and skip unnecessary frameworks.
+            </p>
+          </div>
+
+          <div class="principles-list">
+            <article class="principle">
+              <span class="principle-num">01</span>
+              <div>
+                <h3>Rapid AI-assisted prototyping</h3>
+                <p>Moving quickly from a clear problem statement to a working native build, iterating directly on real devices instead of getting stuck in specs.</p>
+              </div>
+            </article>
+
+            <article class="principle">
+              <span class="principle-num">02</span>
+              <div>
+                <h3>Lightweight native Android</h3>
+                <p>Favoring direct Android SDK APIs and minimal dependencies so APKs stay remarkably small—often under 300 KB—with fast cold starts.</p>
+              </div>
+            </article>
+
+            <article class="principle">
+              <span class="principle-num">03</span>
+              <div>
+                <h3>Privacy-first local utilities</h3>
+                <p>Keeping processing, state, and controls on-device whenever possible, with no ad SDKs, tracking layers, or account walls.</p>
+              </div>
+            </article>
+
+            <article class="principle">
+              <span class="principle-num">04</span>
+              <div>
+                <h3>Idea to signed APK</h3>
+                <p>Owning the full loop: interaction design, Android architecture, manual signing, packaging, and direct distribution.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section stack-section" id="stack" aria-labelledby="stack-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-index">03 / Capabilities</p>
+            <h2 class="section-title" id="stack-title">Technical stack &amp; focus</h2>
+          </div>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Native Android</h3>
+            <p>Direct platform APIs for responsive, low-overhead mobile software.</p>
+            <ul class="tag-list">
+              <li>Java</li>
+              <li>Kotlin</li>
+              <li>Android SDK</li>
+              <li>Canvas / Custom UI</li>
+              <li>Accessibility &amp; Services</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Minimal Build &amp; Release</h3>
+            <p>Lean toolchains that produce compact, v2/v3 signed release APKs.</p>
+            <ul class="tag-list">
+              <li>aapt2 / d8</li>
+              <li>apksigner</li>
+              <li>Gradle / CLI Builds</li>
+              <li>Zero-bloat Packaging</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>AI-Assisted Workflow</h3>
+            <p>Pragmatic pairing of engineering judgment with rapid AI prototyping.</p>
+            <ul class="tag-list">
+              <li>Fast Iteration</li>
+              <li>UI Prototyping</li>
+              <li>Code Review</li>
+              <li>Device QA</li>
+            </ul>
+          </div>
+
+          <div class="stack-card">
+            <h3>Focus Areas</h3>
+            <p>Products where clarity, speed, and restraint matter most.</p>
+            <ul class="tag-list">
+              <li>Device Utilities</li>
+              <li>Input &amp; Control Tools</li>
+              <li>Minimal Aesthetics</li>
+              <li>Hardware Companion Apps</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p class="section-index">04 / Contact</p>
+            <h2 class="section-title" id="contact-title">Work together</h2>
+            <p class="contact-lead">
+              Available for lightweight Android app prototypes, custom utility builds, and focused collaborations. Reach out directly or copy a structured brief.
+            </p>
+
+            <div class="social-list">
+              <div class="social-row">
+                <div>
+                  <span class="social-label">GitHub</span>
+                  <a class="social-link" href="https://github.com/copwithai-blip" target="_blank" rel="noopener noreferrer">
+                    github.com/copwithai-blip
+                  </a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="https://github.com/copwithai-blip" data-label="GitHub link">
+                  Copy link
+                </button>
+              </div>
+
+              <div class="social-row">
+                <div>
+                  <span class="social-label">Instagram</span>
+                  <a class="social-link" href="https://instagram.com/copwithai" target="_blank" rel="noopener noreferrer">
+                    @copwithai
+                  </a>
+                </div>
+                <button class="copy-btn" type="button" data-copy="@copwithai" data-label="Instagram handle">
+                  Copy handle
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form class="brief-card" id="brief-form" novalidate>
+            <div class="brief-header">
+              <h3>Quick inquiry brief</h3>
+              <p>Draft a message locally and copy it to paste into Instagram DM or GitHub—no data leaves your browser.</p>
+            </div>
+
+            <div class="field">
+              <label for="brief-name">Your name</label>
+              <input id="brief-name" name="name" type="text" placeholder="Alex Rivera" autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="brief-type">Project type</label>
+              <select id="brief-type" name="type">
+                <option value="Custom Android utility">Custom Android utility</option>
+                <option value="Rapid app prototype">Rapid app prototype</option>
+                <option value="Hardware / companion app">Hardware / companion app</option>
+                <option value="Collaboration / other">Collaboration / other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="brief-message">Message</label>
+              <textarea id="brief-message" name="message" rows="4" placeholder="Tell me briefly about the app idea, target Android device, or timeline..."></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="submit">Copy message brief</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 copwithai</p>
+      <a class="back-top" href="#top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside
+    class="drawer"
+    id="case-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <div class="drawer-header">
+      <div class="drawer-meta">
+        <span class="drawer-category" id="drawer-category"></span>
+        <span class="version-pill" id="drawer-version"></span>
+      </div>
+      <button class="drawer-close" id="drawer-close" type="button" aria-label="Close case study">
+        &times;
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <div class="drawer-hero">
+        <div class="app-icon-wrap app-icon-lg" id="drawer-icon"></div>
+        <div>
+          <h2 class="drawer-title" id="drawer-title"></h2>
+          <p class="drawer-tagline" id="drawer-tagline"></p>
+        </div>
+      </div>
+
+      <section class="drawer-section">
+        <h3>Overview</h3>
+        <p id="drawer-summary"></p>
+      </section>
+
+      <section class="drawer-section">
+        <h3>Key Features</h3>
+        <ul class="feature-list" id="drawer-features"></ul>
+      </section>
+
+      <section class="drawer-section">
+        <h3>Technical Highlights</h3>
+        <ul class="highlight-list" id="drawer-highlights"></ul>
+      </section>
+
+      <section class="drawer-section">
+        <h3>Stack</h3>
+        <ul class="tag-list" id="drawer-stack"></ul>
+      </section>
+    </div>
+
+    <div class="drawer-footer" id="drawer-footer"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

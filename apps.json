@@ -1,0 +1,130 @@
+[
+  {
+    "id": "mousedeck",
+    "name": "MouseDeck",
+    "version": "2.3.0",
+    "category": "Utility",
+    "status": "Released",
+    "tagline": "On-screen mouse pointer and floating DeckBall for effortless one-handed Android control.",
+    "summary": "A lightweight, offline-first Android accessibility utility that adds a precision mouse cursor, miniature Reach map, and customizable floating gesture ball so large phones are comfortable to use with one thumb. Everything runs locally on-device with no internet permission, no analytics, and zero third-party dependencies.",
+    "features": [
+      "Precision on-screen mouse pointer for tapping, dragging, and scrolling anywhere",
+      "Customizable floating DeckBall with 5 gestures (tap, double-tap, flick up/down/sideways) mapped to 18 actions",
+      "Reach map miniature view with optional Android 11+ in-memory live screen preview",
+      "Built-in read-aloud support via on-device Android TextToSpeech",
+      "Volume-key shortcut listener, Quick Settings tile, and interactive setup guide"
+    ],
+    "highlights": [
+      "81 KB v2/v3 signed APK built without Gradle (aapt + javac + d8/zipalign + apksigner)",
+      "Zero internet permission and zero external libraries (pure Java, ~4,850 lines)",
+      "Package com.copwithai.mousedeck · Android 8.0+ (API 26–34)"
+    ],
+    "stack": [
+      "Java",
+      "Android SDK",
+      "AccessibilityService",
+      "Quick Settings Tile",
+      "TextToSpeech"
+    ],
+    "apkUrl": "downloads/MouseDeck-v2.3.0.apk",
+    "apkSize": "81 KB",
+    "icon": "assets/icons/mousedeck.png",
+    "accent": "#D71921"
+  },
+  {
+    "id": "nothingcare",
+    "name": "NothingCare",
+    "version": "0.5",
+    "category": "System",
+    "status": "Released",
+    "tagline": "Battery health guard, app hibernator, and daily screen-time tracker tailored for Nothing phones.",
+    "summary": "A compact local care suite with a frosted glass tile UI for monitoring battery level, temperature, cycles, and charge limits, hibernating unused background apps via Accessibility, and tracking daily app screen time — completely offline with no internet permission.",
+    "features": [
+      "Charge-limit and phone-temperature alerts via foreground guard service with configurable thresholds",
+      "One-tap app hibernation using a Quick Settings tile or Accessibility helper to force-stop selected apps",
+      "Daily per-app screen-time tracking and optional daily goal notifications",
+      "Home-screen battery widget, custom gauge view, and weekly usage chart",
+      "Zero-bloat glass tile dashboard with guided local permission setup"
+    ],
+    "highlights": [
+      "37 KB signed APK built directly with aapt + javac + d8/apksigner (no Gradle)",
+      "Zero internet permission and zero third-party dependencies (pure Java, ~1,200 lines)",
+      "Package com.copwithai.nothingcare · Android 10+ (API 29–34)"
+    ],
+    "stack": [
+      "Java",
+      "Android SDK",
+      "AccessibilityService",
+      "UsageStatsManager",
+      "AppWidget"
+    ],
+    "apkUrl": "downloads/NothingCare-v0.5.apk",
+    "apkSize": "37 KB",
+    "icon": null,
+    "accent": "#D71921"
+  },
+  {
+    "id": "minimalwallpaper",
+    "name": "Minimal Wallpaper",
+    "version": "2.0",
+    "category": "Personalization",
+    "status": "Released",
+    "tagline": "100 procedurally generated minimal wallpapers with blend mixing and tilt-reactive depth.",
+    "summary": "An offline wallpaper studio that draws 100 clean minimal compositions (10 palettes × 10 styles) plus 4 classic bundled backdrops directly in code. Mix any two wallpapers with blend modes, add an accelerometer-driven live parallax depth effect, and apply directly to Home, Lock, or both — with no internet permission, no login, and no analytics.",
+    "features": [
+      "100 code-generated minimal wallpapers (10 palettes × 10 styles) plus 4 classic artworks",
+      "Wallpaper mixer combining any two designs with Blend, Screen, Multiply, or Split modes",
+      "Live parallax depth wallpaper that reacts to phone tilt (with interactive drag preview)",
+      "Long-press favorites plus quick Dark and Light theme filters",
+      "Apply static wallpapers directly to Home screen, Lock screen, or both"
+    ],
+    "highlights": [
+      "289 KB APK because 100 wallpapers are rendered procedurally in Canvas instead of bundled images",
+      "Zero internet permission, no login, no analytics — pure Java with R8/ProGuard shrinking",
+      "Package com.samay.minimalwallpaper · Android 6.0+ (API 23–35)"
+    ],
+    "stack": [
+      "Java",
+      "Android SDK",
+      "WallpaperService",
+      "Canvas Graphics",
+      "Accelerometer"
+    ],
+    "apkUrl": "downloads/MinimalWallpaper-v2.0.apk",
+    "apkSize": "289 KB",
+    "icon": "assets/icons/minimalwallpaper.png",
+    "accent": "#475569"
+  },
+  {
+    "id": "swipedeck",
+    "name": "SwipeDeck",
+    "version": "2.1",
+    "category": "Utility",
+    "status": "Source Backup",
+    "tagline": "Minimal floating gesture dot for one-thumb swipes, auto-scroll, and quick system actions.",
+    "summary": "A personal-edition floating dot utility for Android 13+ that turns simple edge gestures into swipes, shade pulls, screenshots, screen locking, torch, volume control, and three-speed auto-scrolling. Includes an optional Nothing Glyph lights experiment (off by default) and no internet permission.",
+    "features": [
+      "Floating gesture dot with customizable size, fade opacity, and haptic vibration feedback",
+      "Hold menu for screenshot, screen lock, torch, volume controls, and three-speed auto-scroll",
+      "Quick Settings tile to toggle the floating dot instantly",
+      "Built-in illustrated setup guide and tester checklist",
+      "Optional experimental Nothing Glyph lights integration (off by default)"
+    ],
+    "highlights": [
+      "Built via lightweight shell script (aapt + javac + dalvik-exchange + zipalign + apksigner)",
+      "Zero internet permission; pure Java (~910 lines) with optional Nothing glyph.jar",
+      "Package com.swipedeck.app · Android 13+ (API 33–36) · Source backup only (no APK uploaded)"
+    ],
+    "stack": [
+      "Java",
+      "Android SDK",
+      "AccessibilityService",
+      "Quick Settings Tile",
+      "Nothing Glyph SDK"
+    ],
+    "apkUrl": null,
+    "apkSize": null,
+    "icon": "assets/icons/swipedeck.png",
+    "accent": "#141413"
+  }
+]
