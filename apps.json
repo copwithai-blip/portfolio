@@ -29,7 +29,24 @@
     "apkUrl": "downloads/MouseDeck-v2.3.0.apk",
     "apkSize": "81 KB",
     "icon": "assets/icons/mousedeck.png",
-    "accent": "#D71921"
+    "accent": "#D71921",
+    "screenshots": [
+      {
+        "src": "assets/screenshots/mousedeck-ball-menu.png",
+        "alt": "MouseDeck floating DeckBall with its 3×3 quick action menu",
+        "caption": "DeckBall 3×3 menu"
+      },
+      {
+        "src": "assets/screenshots/mousedeck-touchpad.png",
+        "alt": "MouseDeck compact floating touchpad with on-screen cursor",
+        "caption": "Compact touchpad & cursor"
+      },
+      {
+        "src": "assets/screenshots/mousedeck-panel.png",
+        "alt": "MouseDeck expanded control panel with D-pad and read-aloud controls",
+        "caption": "Expanded control panel"
+      }
+    ]
   },
   {
     "id": "nothingcare",

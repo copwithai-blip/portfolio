@@ -14,11 +14,20 @@ Independent Android & AI builder crafting small, fast, privacy-first native util
 | **Minimal Wallpaper** | 2.0 | Personalization | Released | [MinimalWallpaper-v2.0.apk](downloads/MinimalWallpaper-v2.0.apk) (289 KB) |
 | **SwipeDeck** | 2.1 | Utility | Source Backup | Source backup only (no APK uploaded) |
 
+## Screenshots
+
+**MouseDeck v2.3.0** running on Android:
+
+| DeckBall 3×3 menu | Compact touchpad & cursor | Expanded control panel |
+| :---: | :---: | :---: |
+| <img src="assets/screenshots/mousedeck-ball-menu.png" alt="MouseDeck floating DeckBall 3×3 menu" width="220"> | <img src="assets/screenshots/mousedeck-touchpad.png" alt="MouseDeck compact touchpad and cursor" width="220"> | <img src="assets/screenshots/mousedeck-panel.png" alt="MouseDeck expanded control panel" width="220"> |
+
 ## Structure
 
 - `index.html`, `styles.css`, `app.js` — Static light-editorial portfolio site (zero build step)
-- `apps.json` — Structured catalog of app metadata, features, highlights, and download links
+- `apps.json` — Structured catalog of app metadata, features, highlights, screenshots, and download links
 - `assets/icons/` — App launcher icons extracted or rendered faithfully from source assets
+- `assets/screenshots/` — Real phone screenshots displayed on the site and in case study drawers
 - `downloads/` — Direct signed APK downloads
 
 ## Enable GitHub Pages

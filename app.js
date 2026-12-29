@@ -27,7 +27,24 @@
       apkUrl: "downloads/MouseDeck-v2.3.0.apk",
       apkSize: "81 KB",
       icon: "assets/icons/mousedeck.png",
-      accent: "#D71921"
+      accent: "#D71921",
+      screenshots: [
+        {
+          src: "assets/screenshots/mousedeck-ball-menu.png",
+          alt: "MouseDeck floating DeckBall with its 3×3 quick action menu",
+          caption: "DeckBall 3×3 menu"
+        },
+        {
+          src: "assets/screenshots/mousedeck-touchpad.png",
+          alt: "MouseDeck compact floating touchpad with on-screen cursor",
+          caption: "Compact touchpad & cursor"
+        },
+        {
+          src: "assets/screenshots/mousedeck-panel.png",
+          alt: "MouseDeck expanded control panel with D-pad and read-aloud controls",
+          caption: "Expanded control panel"
+        }
+      ]
     },
     {
       id: "nothingcare",
@@ -113,6 +130,7 @@
     apps: [],
     activeFilter: "All",
     lastFocused: null,
+    lastLightboxFocused: null,
     toastTimer: null
   };
 
@@ -123,6 +141,7 @@
     statApks: document.getElementById("stat-apks"),
     filterBar: document.getElementById("filter-bar"),
     workGrid: document.getElementById("work-grid"),
+    shotsShowcase: document.getElementById("shots-showcase"),
     drawer: document.getElementById("case-drawer"),
     drawerBackdrop: document.getElementById("drawer-backdrop"),
     drawerClose: document.getElementById("drawer-close"),
@@ -132,10 +151,16 @@
     drawerTitle: document.getElementById("drawer-title"),
     drawerTagline: document.getElementById("drawer-tagline"),
     drawerSummary: document.getElementById("drawer-summary"),
+    drawerShotsSection: document.getElementById("drawer-shots-section"),
+    drawerShots: document.getElementById("drawer-shots"),
     drawerFeatures: document.getElementById("drawer-features"),
     drawerHighlights: document.getElementById("drawer-highlights"),
     drawerStack: document.getElementById("drawer-stack"),
     drawerFooter: document.getElementById("drawer-footer"),
+    lightbox: document.getElementById("lightbox"),
+    lightboxClose: document.getElementById("lightbox-close"),
+    lightboxImg: document.getElementById("lightbox-img"),
+    lightboxCaption: document.getElementById("lightbox-caption"),
     briefForm: document.getElementById("brief-form"),
     toast: document.getElementById("toast")
   };
@@ -348,6 +373,8 @@
       card.append(top, tagline, tags, footer);
       dom.workGrid.appendChild(card);
     });
+
+    renderShotsShowcase(filtered);
   }
 
   function openDrawer(app, triggerEl) {
@@ -361,6 +388,19 @@
     dom.drawerSummary.textContent = app.summary;
 
     dom.drawerIcon.replaceChildren(createIconNode(app));
+
+    if (dom.drawerShotsSection && dom.drawerShots) {
+      const shots = Array.isArray(app.screenshots) ? app.screenshots : [];
+      dom.drawerShots.replaceChildren();
+      if (shots.length > 0) {
+        shots.forEach((shot) => {
+          dom.drawerShots.appendChild(createShotCard(shot, app.name));
+        });
+        dom.drawerShotsSection.hidden = false;
+      } else {
+        dom.drawerShotsSection.hidden = true;
+      }
+    }
 
     dom.drawerFeatures.replaceChildren();
     (app.features || []).forEach((feat) => {
@@ -433,6 +473,107 @@
     }
   }
 
+  function openLightbox(shot, appName, triggerEl) {
+    if (!dom.lightbox || !dom.lightboxImg) return;
+    state.lastLightboxFocused = triggerEl || document.activeElement;
+    dom.lightboxImg.src = shot.src;
+    dom.lightboxImg.alt = shot.alt || `${appName} screenshot`;
+    if (dom.lightboxCaption) {
+      dom.lightboxCaption.textContent = shot.caption ? `${appName} — ${shot.caption}` : appName;
+    }
+    dom.lightbox.hidden = false;
+    document.body.classList.add("drawer-open");
+    if (dom.lightboxClose) dom.lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    if (!dom.lightbox || dom.lightbox.hidden) return;
+    dom.lightbox.hidden = true;
+    dom.lightboxImg.src = "";
+    if (!dom.drawer || !dom.drawer.classList.contains("is-open")) {
+      document.body.classList.remove("drawer-open");
+    }
+    if (state.lastLightboxFocused && typeof state.lastLightboxFocused.focus === "function") {
+      state.lastLightboxFocused.focus();
+      state.lastLightboxFocused = null;
+    }
+  }
+
+  function createShotCard(shot, appName) {
+    const figure = document.createElement("figure");
+    figure.className = "shot-card";
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "shot-trigger";
+    btn.setAttribute("aria-label", `Open larger view: ${shot.caption || shot.alt || appName}`);
+
+    const img = document.createElement("img");
+    img.src = shot.src;
+    img.alt = shot.alt || `${appName} screenshot`;
+    img.loading = "lazy";
+    btn.appendChild(img);
+    btn.addEventListener("click", () => openLightbox(shot, appName, btn));
+    figure.appendChild(btn);
+
+    if (shot.caption) {
+      const cap = document.createElement("figcaption");
+      cap.className = "shot-caption";
+      cap.textContent = shot.caption;
+      figure.appendChild(cap);
+    }
+
+    return figure;
+  }
+
+  function renderShotsShowcase(apps) {
+    if (!dom.shotsShowcase) return;
+    const withShots = apps.filter((app) => Array.isArray(app.screenshots) && app.screenshots.length > 0);
+    dom.shotsShowcase.replaceChildren();
+
+    if (withShots.length === 0) {
+      dom.shotsShowcase.hidden = true;
+      return;
+    }
+
+    withShots.forEach((app) => {
+      const group = document.createElement("div");
+      group.className = "shots-group";
+
+      const head = document.createElement("div");
+      head.className = "shots-group-head";
+
+      const headingWrap = document.createElement("div");
+      const kicker = document.createElement("p");
+      kicker.className = "section-index";
+      kicker.textContent = "In action";
+
+      const title = document.createElement("h3");
+      title.className = "shots-group-title";
+      title.textContent = `${app.name} on Android`;
+      headingWrap.append(kicker, title);
+
+      const inspectBtn = document.createElement("button");
+      inspectBtn.type = "button";
+      inspectBtn.className = "btn btn-secondary btn-sm";
+      inspectBtn.textContent = `Inspect ${app.name}`;
+      inspectBtn.addEventListener("click", () => openDrawer(app, inspectBtn));
+
+      head.append(headingWrap, inspectBtn);
+
+      const grid = document.createElement("div");
+      grid.className = "shots-grid";
+      app.screenshots.forEach((shot) => {
+        grid.appendChild(createShotCard(shot, app.name));
+      });
+
+      group.append(head, grid);
+      dom.shotsShowcase.appendChild(group);
+    });
+
+    dom.shotsShowcase.hidden = false;
+  }
+
   function initMenu() {
     if (!dom.menuToggle || !dom.siteNav) return;
     const setOpen = (open) => {
@@ -451,7 +592,9 @@
 
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
-        if (dom.drawer && dom.drawer.classList.contains("is-open")) {
+        if (dom.lightbox && !dom.lightbox.hidden) {
+          closeLightbox();
+        } else if (dom.drawer && dom.drawer.classList.contains("is-open")) {
           closeDrawer();
         } else if (dom.menuToggle.getAttribute("aria-expanded") === "true") {
           setOpen(false);
@@ -512,6 +655,12 @@
 
     if (dom.drawerClose) dom.drawerClose.addEventListener("click", closeDrawer);
     if (dom.drawerBackdrop) dom.drawerBackdrop.addEventListener("click", closeDrawer);
+    if (dom.lightboxClose) dom.lightboxClose.addEventListener("click", closeLightbox);
+    if (dom.lightbox) {
+      dom.lightbox.addEventListener("click", (event) => {
+        if (event.target === dom.lightbox) closeLightbox();
+      });
+    }
 
     state.apps = await loadApps();
     updateStats(state.apps);
